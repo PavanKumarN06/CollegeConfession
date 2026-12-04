@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  --bg-campus: #faf7f2;
+  --surface-card: #ffffff;
+  --border-warm: #e6dfd3;
+  --ink-primary: #18181b;
+  --ink-muted: #52525b;
+  --accent-indigo: #3730a3;
+  --accent-coral: #c2410c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-campus);
+  color: var(--ink-primary);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-editorial {
+  font-family: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #3730a3;
+  outline-offset: 2px;
+}
