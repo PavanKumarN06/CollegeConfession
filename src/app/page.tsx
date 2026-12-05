@@ -94,77 +94,81 @@ export default async function HomePage() {
 
       {/* Featured Upcoming Events */}
       <section aria-labelledby="featured-events-heading" className="space-y-5">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-violet-100 bg-violet-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-violet-800">
-              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-              Campus calendar
-            </span>
-            <h2
-              id="featured-events-heading"
-              className="font-editorial text-2xl font-bold text-zinc-900 sm:text-3xl"
-            >
-              Featured Upcoming Events
-            </h2>
-            <p className="mt-1 text-sm text-zinc-600">
-              Don&apos;t miss upcoming club nights, tech talks, and campus
-              gatherings.
-            </p>
-          </div>
-          {upcomingEvents.length > 0 && (
-            <Link
-              href="/events"
-              className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-700 shadow-sm transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-900"
-            >
-              View all events
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          )}
-        </div>
-
         {upcomingEvents.length === 0 ? (
-          <div className="relative isolate overflow-hidden rounded-[1.75rem] border border-rose-100 bg-gradient-to-br from-white via-rose-50 to-violet-50 p-5 shadow-sm shadow-rose-100/70 sm:p-8">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-12 h-48 w-48 rounded-full bg-pink-200/60 blur-3xl" />
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/3 h-36 w-36 rounded-full bg-amber-200/50 blur-3xl" />
-            <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-4 sm:items-center sm:gap-5">
-                <span className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-white to-rose-100 text-rose-600 shadow-md shadow-rose-200/60 ring-1 ring-rose-100 sm:h-[4.5rem] sm:w-[4.5rem]">
-                  <Calendar className="h-7 w-7" strokeWidth={1.8} aria-hidden="true" />
-                  <Sparkles className="absolute -right-1 -top-1 h-5 w-5 fill-amber-200 text-amber-500" aria-hidden="true" />
+          <div className="relative mx-auto aspect-square w-full max-w-[430px]">
+            <div className="relative isolate flex h-full flex-col items-center justify-between overflow-hidden rounded-[2rem] border border-rose-200 bg-gradient-to-br from-white via-rose-50 to-violet-100 p-5 text-center shadow-xl shadow-rose-200/50 sm:p-7">
+              <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-10 h-40 w-40 rounded-full bg-pink-300/45 blur-3xl" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 -left-8 h-36 w-36 rounded-full bg-amber-200/45 blur-3xl" />
+              <div className="relative">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-100 bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.13em] text-violet-800 shadow-sm sm:text-[11px]">
+                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                  Campus calendar
                 </span>
-                <div className="max-w-xl">
-                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-violet-700">
-                    Coming up on campus
-                  </span>
-                  <h3 className="font-editorial mt-1 text-xl font-bold text-zinc-900 sm:text-2xl">
-                    Something fun could be next.
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">
-                    No upcoming events are listed yet. Check back soon for what’s
-                    happening around campus.
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <span className="rounded-full border border-rose-100 bg-white/85 px-3 py-1 text-xs font-medium text-rose-700">Festivals</span>
-                    <span className="rounded-full border border-violet-100 bg-white/85 px-3 py-1 text-xs font-medium text-violet-700">Club meetups</span>
-                    <span className="rounded-full border border-amber-100 bg-white/85 px-3 py-1 text-xs font-medium text-amber-700">Workshops</span>
-                  </div>
+                <h2
+                  id="featured-events-heading"
+                  className="font-editorial mt-3 text-xl font-bold leading-tight text-zinc-900 sm:text-2xl"
+                >
+                  Featured Upcoming Events
+                </h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 sm:text-sm">
+                  Don&apos;t miss upcoming club nights, tech talks, and campus gatherings.
+                </p>
+              </div>
+              <span className="relative my-1 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-rose-600 shadow-lg shadow-rose-200/70 ring-1 ring-rose-100 sm:h-16 sm:w-16">
+                <Calendar className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.7} aria-hidden="true" />
+                <Sparkles className="absolute -right-1 -top-1 h-5 w-5 fill-amber-200 text-amber-500" aria-hidden="true" />
+              </span>
+              <div className="relative">
+                <h3 className="font-editorial text-lg font-bold text-zinc-900 sm:text-xl">
+                  Something fun could be next.
+                </h3>
+                <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-zinc-600 sm:text-sm">
+                  No upcoming events are listed yet. Check back soon for what’s happening around campus.
+                </p>
+                <div className="mt-2.5 flex flex-wrap justify-center gap-1.5">
+                  <span className="rounded-full border border-rose-100 bg-white/85 px-2.5 py-1 text-[10px] font-semibold text-rose-700 sm:text-xs">Festivals</span>
+                  <span className="rounded-full border border-violet-100 bg-white/85 px-2.5 py-1 text-[10px] font-semibold text-violet-700 sm:text-xs">Club meetups</span>
+                  <span className="rounded-full border border-amber-100 bg-white/85 px-2.5 py-1 text-[10px] font-semibold text-amber-700 sm:text-xs">Workshops</span>
                 </div>
               </div>
               <Link
                 href="/events"
-                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 hover:from-violet-700 hover:to-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-200"
+                className="group relative inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 hover:from-violet-700 hover:to-indigo-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-200 sm:px-6 sm:py-3 sm:text-sm"
               >
-                Explore events
+                View all events
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </div>
           </div>
         ) : (
-          <div className="grid gap-6 md:grid-cols-3">
-            {upcomingEvents.map((event) => (
-              <EventCard key={event.id} event={event} isUpcoming={true} />
-            ))}
-          </div>
+          <>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-violet-100 bg-violet-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-violet-800">
+                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                  Campus calendar
+                </span>
+                <h2 className="font-editorial text-2xl font-bold text-zinc-900 sm:text-3xl">
+                  Featured Upcoming Events
+                </h2>
+                <p className="mt-1 text-sm text-zinc-600">
+                  Don&apos;t miss upcoming club nights, tech talks, and campus gatherings.
+                </p>
+              </div>
+              <Link
+                href="/events"
+                className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-700 shadow-sm transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-900"
+              >
+                View all events
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="grid gap-6 md:grid-cols-3">
+              {upcomingEvents.map((event) => (
+                <EventCard key={event.id} event={event} isUpcoming={true} />
+              ))}
+            </div>
+          </>
         )}
       </section>
 
