@@ -2,7 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Calendar, Menu, MessageSquareQuote, ShieldCheck, X } from "lucide-react";
+import {
+  Calendar,
+  Menu,
+  MessageCircle,
+  MessageSquareQuote,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 
 const NAV_LINKS = [
@@ -22,17 +30,30 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
         <Link
           href="/"
-          className="group flex items-center gap-2.5 rounded-lg focus:outline-none"
+          className="group flex items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-800 text-white shadow-sm transition-transform group-hover:scale-105">
-            <MessageSquareQuote className="h-5 w-5" aria-hidden="true" />
+          <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-rose-200 bg-gradient-to-br from-white via-white to-rose-100 text-rose-600 shadow-lg shadow-rose-200/60 ring-1 ring-rose-100 transition duration-200 group-hover:-rotate-3 group-hover:scale-105">
+            <MessageCircle
+              className="absolute left-1.5 top-1.5 h-7 w-7 fill-rose-100 text-rose-300"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+            <MessageSquareQuote
+              className="absolute bottom-1.5 right-1.5 h-6 w-6 fill-white text-rose-600 drop-shadow-sm"
+              strokeWidth={2}
+              aria-hidden="true"
+            />
+            <Sparkles
+              className="absolute -right-1 -top-1 h-4 w-4 fill-rose-200 text-rose-500 drop-shadow-sm"
+              aria-hidden="true"
+            />
           </span>
-          <div>
-            <span className="font-editorial block text-lg font-bold tracking-tight text-zinc-900 sm:text-xl">
+          <div className="min-w-0">
+            <span className="font-editorial block text-lg font-bold leading-tight tracking-tight text-zinc-900 sm:text-xl">
               College Confessions
             </span>
-            <span className="block text-[11px] font-medium tracking-wide text-zinc-600 uppercase">
-              Campus Voices &amp; Events
+            <span className="mt-0.5 block text-[10px] font-bold tracking-[0.16em] text-rose-700 uppercase sm:text-[11px]">
+              Campus Voices <span className="text-rose-400">•</span> Events
             </span>
           </div>
         </Link>
