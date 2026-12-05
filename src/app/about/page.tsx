@@ -84,6 +84,10 @@ export default async function AboutPage() {
         </p>
       </section>
 
+      <p className="text-center text-sm font-semibold text-zinc-500">
+        Developed by Power Pavan
+      </p>
+
       {/* Privacy and moderation highlights */}
       <section
         aria-labelledby="trust-heading"

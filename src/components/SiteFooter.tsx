@@ -76,9 +76,6 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[#E6DFD3] pt-6 text-sm text-zinc-600 sm:flex-row">
-          <p className="font-semibold text-zinc-900">
-            Developed by Power Pavan
-          </p>
           <p className="text-xs text-zinc-500">
             Admin-moderated &bull; Submitter identities stay private
           </p>
