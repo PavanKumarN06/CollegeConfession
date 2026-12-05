@@ -8,6 +8,7 @@ import {
   Lock,
   ShieldCheck,
   ShieldAlert,
+  Sparkles,
 } from "lucide-react";
 import { getStorageStats } from "@/lib/repository";
 
@@ -84,9 +85,24 @@ export default async function AboutPage() {
         </p>
       </section>
 
-      <p className="text-center text-sm font-semibold text-zinc-500">
-        Developed by Power Pavan
-      </p>
+      <section
+        aria-label="Developer credit"
+        className="relative isolate overflow-hidden rounded-2xl border border-rose-200 bg-gradient-to-r from-white via-rose-50 to-violet-50 px-5 py-5 text-center shadow-sm shadow-rose-100 sm:py-6"
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute -right-6 -top-10 h-28 w-28 rounded-full bg-pink-200/60 blur-2xl" />
+        <div className="relative">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-100 bg-white/85 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-rose-700">
+            <Sparkles className="h-3 w-3 text-amber-500" aria-hidden="true" />
+            Made with care
+          </span>
+          <p className="font-editorial mt-2 text-lg font-bold text-zinc-900 sm:text-xl">
+            Developed by{" "}
+            <span className="bg-gradient-to-r from-rose-600 to-violet-700 bg-clip-text text-transparent">
+              Power Pavan
+            </span>
+          </p>
+        </div>
+      </section>
 
       {/* Privacy and moderation highlights */}
       <section
