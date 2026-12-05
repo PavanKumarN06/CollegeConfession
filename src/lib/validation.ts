@@ -69,11 +69,16 @@ export function validateSubmissionInput(
     };
   }
 
-  if (submitterContact.length < 4 || submitterContact.length > 160) {
+  const phoneDigits = submitterContact.replace(/\D/g, "");
+  if (
+    submitterContact.length > 25 ||
+    !/^[0-9+().\s-]+$/.test(submitterContact) ||
+    phoneDigits.length < 7 ||
+    phoneDigits.length > 15
+  ) {
     return {
       ok: false,
-      error:
-        "Please enter a valid email or contact detail (4 to 160 characters).",
+      error: "Please enter a valid phone number (7 to 15 digits).",
     };
   }
 

@@ -301,7 +301,7 @@ export function AdminSubmissionsTab({
                       <strong>{item.submitterName}</strong>
                     </div>
                     <div className="break-all">
-                      <span className="text-zinc-500">Contact:</span>{" "}
+                      <span className="text-zinc-500">Phone:</span>{" "}
                       <strong>{item.submitterContact}</strong>
                     </div>
                     <div>

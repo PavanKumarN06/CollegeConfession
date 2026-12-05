@@ -109,12 +109,7 @@ export async function POST(req: NextRequest) {
     }
 
     const visitor = await getGoogleVisitorSession();
-    const authProvider =
-      visitor &&
-      validated.data.submitterContact.toLowerCase() ===
-        visitor.email.toLowerCase()
-        ? "google"
-        : "form";
+    const authProvider = visitor ? "google" : "form";
 
     const result = await createSubmission(validated.data, authProvider);
     if (!result.ok) {
