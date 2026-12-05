@@ -19,28 +19,28 @@ export default async function HomePage() {
   return (
     <div className="mx-auto max-w-6xl space-y-14 px-4 py-10 sm:px-6 sm:py-14">
       {/* Hero Section */}
-      <section className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-indigo-950 via-indigo-900 to-violet-900 px-6 py-9 text-white shadow-xl shadow-indigo-950/15 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+      <section className="relative isolate overflow-hidden rounded-[2rem] border border-rose-100 bg-gradient-to-br from-white via-rose-50 to-pink-100 px-6 py-9 text-zinc-900 shadow-xl shadow-rose-200/40 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-orange-400/20 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-fuchsia-300/35 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-36 left-1/3 h-72 w-72 rounded-full bg-violet-400/20 blur-3xl"
+          className="pointer-events-none absolute -bottom-36 left-1/3 h-72 w-72 rounded-full bg-amber-200/45 blur-3xl"
         />
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-orange-100 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white/85 px-4 py-1.5 text-xs font-bold tracking-wide text-rose-700 shadow-sm backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               YOUR CAMPUS. YOUR STORIES.
             </span>
 
-            <h1 className="font-editorial mt-5 max-w-2xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="font-editorial mt-5 max-w-2xl text-4xl font-bold leading-[1.08] tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
               College Confessions
-              <span className="mt-2 block text-orange-300">Say what’s on your mind.</span>
+              <span className="mt-2 block bg-gradient-to-r from-rose-600 via-pink-600 to-violet-600 bg-clip-text text-transparent">Say what’s on your mind.</span>
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-indigo-100 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-700 sm:text-lg">
               Crushes, shout-outs, funny moments, campus memories—this is your
               space to share the little things that make college life yours.
               Find your voice, then find your next campus event.
@@ -49,7 +49,7 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/confessions#submit"
-                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-orange-400 px-6 py-3.5 text-sm font-bold text-indigo-950 shadow-lg shadow-orange-950/20 transition hover:-translate-y-0.5 hover:bg-orange-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200"
+                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-rose-300/50 transition hover:-translate-y-0.5 hover:from-rose-600 hover:to-pink-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-200"
               >
                 <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
                 Share your confession
@@ -57,37 +57,37 @@ export default async function HomePage() {
               </Link>
               <Link
                 href="/events"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-violet-200 bg-white px-5 py-3.5 text-sm font-semibold text-violet-900 shadow-sm transition hover:-translate-y-0.5 hover:bg-violet-50"
               >
-                <Calendar className="h-4 w-4 text-orange-200" aria-hidden="true" />
+                <Calendar className="h-4 w-4 text-violet-600" aria-hidden="true" />
                 Explore campus events
               </Link>
             </div>
-            <p className="mt-4 text-xs text-indigo-200">
+            <p className="mt-4 text-xs font-medium text-rose-700">
               No sign-in needed to share your story.
             </p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-sm rotate-1 rounded-3xl border border-white/15 bg-white/10 p-5 shadow-2xl shadow-indigo-950/20 backdrop-blur-md sm:p-6">
+          <div className="relative mx-auto w-full max-w-sm rotate-1 rounded-3xl border border-rose-100 bg-white/90 p-5 shadow-2xl shadow-rose-200/50 backdrop-blur-md sm:p-6">
             <div className="flex items-center justify-between">
-              <span className="rounded-full bg-orange-300/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange-200">
+              <span className="rounded-full bg-rose-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-rose-700">
                 Campus voices
               </span>
-              <Sparkles className="h-5 w-5 text-orange-300" aria-hidden="true" />
+              <Sparkles className="h-5 w-5 text-amber-500" aria-hidden="true" />
             </div>
-            <p className="font-editorial mt-8 text-2xl font-semibold leading-snug text-white sm:text-3xl">
+            <p className="font-editorial mt-8 text-2xl font-semibold leading-snug text-zinc-900 sm:text-3xl">
               “Some of the best college memories start with a small moment.”
             </p>
-            <div className="mt-8 flex items-center gap-3 border-t border-white/15 pt-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-300 text-indigo-950">
+            <div className="mt-8 flex items-center gap-3 border-t border-rose-100 pt-4">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-rose-100 to-violet-100 text-rose-700">
                 <MessageSquarePlus className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-white">Got a story?</p>
-                <p className="text-xs text-indigo-200">It belongs here.</p>
+                <p className="text-sm font-semibold text-zinc-900">Got a story?</p>
+                <p className="text-xs text-zinc-500">It belongs here.</p>
               </div>
             </div>
-            <div aria-hidden="true" className="absolute -bottom-3 -right-3 h-12 w-12 rounded-2xl bg-orange-400/80 blur-2xl" />
+            <div aria-hidden="true" className="absolute -bottom-3 -right-3 h-12 w-12 rounded-2xl bg-fuchsia-300/70 blur-2xl" />
           </div>
         </div>
       </section>
@@ -109,7 +109,7 @@ export default async function HomePage() {
           </div>
           <Link
             href="/events"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-800 hover:text-indigo-950"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-700 hover:text-rose-900"
           >
             View all events
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -117,8 +117,8 @@ export default async function HomePage() {
         </div>
 
         {upcomingEvents.length === 0 ? (
-          <div className="rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-orange-50 px-6 py-9 text-center sm:px-10">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-indigo-800 shadow-sm">
+          <div className="rounded-3xl border border-rose-100 bg-gradient-to-br from-white via-rose-50 to-violet-50 px-6 py-9 text-center shadow-sm sm:px-10">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-violet-700 shadow-sm ring-1 ring-violet-100">
               <Calendar className="h-5 w-5" aria-hidden="true" />
             </span>
             <p className="mt-4 text-base font-bold text-zinc-900">
@@ -130,7 +130,7 @@ export default async function HomePage() {
             </p>
             <Link
               href="/events"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-800 hover:text-indigo-950"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-700 hover:text-violet-900"
             >
               Browse events <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -149,14 +149,14 @@ export default async function HomePage() {
         aria-labelledby="recent-confessions-heading"
         className="space-y-5"
       >
-        <div className="relative isolate overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-indigo-50 p-5 shadow-sm sm:p-7">
+        <div className="relative isolate overflow-hidden rounded-3xl border border-rose-100 bg-gradient-to-br from-rose-50 via-white to-violet-50 p-5 shadow-sm sm:p-7">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-10 -top-14 h-44 w-44 rounded-full bg-orange-200/40 blur-3xl"
+            className="pointer-events-none absolute -right-10 -top-14 h-44 w-44 rounded-full bg-pink-200/55 blur-3xl"
           />
           <div className="relative flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-wide text-orange-900 shadow-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white/85 px-3 py-1 text-xs font-bold uppercase tracking-wide text-rose-800 shadow-sm">
                 <MessageSquarePlus
                   className="h-3.5 w-3.5"
                   aria-hidden="true"
@@ -175,7 +175,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/confessions"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-800 px-5 py-3 text-sm font-semibold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-indigo-900 hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300 sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-rose-200 transition duration-200 hover:-translate-y-0.5 hover:from-rose-600 hover:to-pink-700 hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-200 sm:w-auto"
             >
               Read all &amp; submit yours
               <ArrowRight
@@ -187,10 +187,10 @@ export default async function HomePage() {
         </div>
 
         {confessions.length === 0 ? (
-          <div className="relative isolate overflow-hidden rounded-3xl border border-orange-200 bg-gradient-to-br from-orange-50 via-white to-amber-50 px-6 py-10 text-center shadow-sm sm:px-10">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-orange-200/50 blur-3xl" />
+          <div className="relative isolate overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-br from-rose-50 via-white to-pink-100 px-6 py-10 text-center shadow-sm shadow-rose-100 sm:px-10">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-fuchsia-200/55 blur-3xl" />
             <div className="relative mx-auto max-w-xl">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-orange-700 shadow-sm ring-1 ring-orange-100">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-rose-600 shadow-sm ring-1 ring-rose-100">
                 <MessageSquarePlus className="h-6 w-6" aria-hidden="true" />
               </span>
               <p className="font-editorial mt-4 text-2xl font-bold text-zinc-900 sm:text-3xl">
@@ -202,7 +202,7 @@ export default async function HomePage() {
               </p>
               <Link
                 href="/confessions#submit"
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-orange-700 px-5 py-3 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-orange-800"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 px-5 py-3 text-sm font-bold text-white shadow-md shadow-rose-200 transition hover:-translate-y-0.5 hover:from-rose-600 hover:to-pink-700"
               >
                 Be the first to share
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -214,13 +214,13 @@ export default async function HomePage() {
             {confessions.map((c) => (
               <article
                 key={c.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E6DFD3] border-l-4 border-l-orange-400 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
+                className="flex flex-col justify-between rounded-2xl border border-rose-100 border-l-4 border-l-rose-400 bg-white p-6 shadow-sm shadow-rose-100/70 transition-shadow hover:shadow-md"
               >
                 <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-900 sm:text-base">
                   &ldquo;{c.confessionText}&rdquo;
                 </p>
                 <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-3 text-xs text-zinc-500">
-                  <span className="font-mono text-indigo-800">
+                  <span className="font-mono text-rose-700">
                     #{c.id.slice(0, 6)}
                   </span>
                   <time dateTime={c.publishedAt}>
