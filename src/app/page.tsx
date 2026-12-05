@@ -10,6 +10,15 @@ import { listPublicConfessions, listPublicEvents } from "@/lib/repository";
 
 export const dynamic = "force-dynamic";
 
+function FeaturedEventsLogo() {
+  return (
+    <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-rose-200 bg-gradient-to-br from-white to-rose-100 text-rose-600 shadow-md shadow-rose-100 ring-1 ring-rose-100">
+      <Calendar className="h-7 w-7" strokeWidth={1.7} aria-hidden="true" />
+      <Sparkles className="absolute -right-1 -top-1 h-5 w-5 fill-amber-200 text-amber-500" aria-hidden="true" />
+    </span>
+  );
+}
+
 export default async function HomePage() {
   const [{ confessions }, upcomingEvents] = await Promise.all([
     listPublicConfessions(4, 0),
@@ -99,33 +108,27 @@ export default async function HomePage() {
       >
         <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-14 h-48 w-48 rounded-full bg-pink-200/50 blur-3xl" />
         {upcomingEvents.length === 0 ? (
-          <div className="relative grid gap-5 rounded-2xl border border-rose-100 bg-white/85 p-5 shadow-sm sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-6 sm:p-6">
-            <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-white to-rose-100 text-rose-600 shadow-md shadow-rose-100 ring-1 ring-rose-100">
-              <Calendar className="h-7 w-7" strokeWidth={1.7} aria-hidden="true" />
-              <Sparkles className="absolute -right-1 -top-1 h-5 w-5 fill-amber-200 text-amber-500" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
+          <div className="relative grid gap-5 rounded-2xl border border-rose-100 bg-white/85 p-5 shadow-sm sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:p-6">
+            <div className="flex min-w-0 items-start gap-4 sm:items-center">
+              <FeaturedEventsLogo />
+              <div className="min-w-0">
                 <h2
                   id="featured-events-heading"
-                  className="font-editorial text-xl font-bold text-zinc-900 sm:text-2xl"
+                  className="font-editorial text-2xl font-extrabold leading-tight text-zinc-900 sm:text-3xl"
                 >
                   Featured Upcoming Events
                 </h2>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-gradient-to-r from-white to-rose-100 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-rose-800 shadow-sm">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-rose-600 shadow-xs">
-                    <Calendar className="h-3 w-3" aria-hidden="true" />
-                  </span>
+                <span className="mt-1.5 inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-rose-700 shadow-xs">
                   Campus calendar
                 </span>
-              </div>
-              <p className="mt-1 text-sm text-zinc-600">
-                Don&apos;t miss upcoming club nights, tech talks, and campus gatherings.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <span className="rounded-full border border-rose-100 bg-rose-50/70 px-3 py-1 text-xs font-medium text-rose-700">Festivals</span>
-                <span className="rounded-full border border-violet-100 bg-violet-50/70 px-3 py-1 text-xs font-medium text-violet-700">Club meetups</span>
-                <span className="rounded-full border border-amber-100 bg-amber-50/70 px-3 py-1 text-xs font-medium text-amber-700">Workshops</span>
+                <p className="mt-1 text-sm text-zinc-600">
+                  Don&apos;t miss upcoming club nights, tech talks, and campus gatherings.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <span className="rounded-full border border-rose-100 bg-rose-50/70 px-3 py-1 text-xs font-medium text-rose-700">Festivals</span>
+                  <span className="rounded-full border border-violet-100 bg-violet-50/70 px-3 py-1 text-xs font-medium text-violet-700">Club meetups</span>
+                  <span className="rounded-full border border-amber-100 bg-amber-50/70 px-3 py-1 text-xs font-medium text-amber-700">Workshops</span>
+                </div>
               </div>
             </div>
             <div className="sm:text-right">
@@ -147,19 +150,19 @@ export default async function HomePage() {
         ) : (
           <>
             <div className="relative mb-5 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-gradient-to-r from-white to-rose-100 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-rose-800 shadow-sm">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-rose-600 shadow-xs">
-                    <Calendar className="h-3 w-3" aria-hidden="true" />
+              <div className="flex items-center gap-4">
+                <FeaturedEventsLogo />
+                <div>
+                  <h2 id="featured-events-heading" className="font-editorial text-2xl font-extrabold text-zinc-900 sm:text-3xl">
+                    Featured Upcoming Events
+                  </h2>
+                  <span className="mt-1 inline-flex rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.14em] text-rose-700">
+                    Campus calendar
                   </span>
-                  Campus calendar
-                </span>
-                <h2 id="featured-events-heading" className="font-editorial text-2xl font-bold text-zinc-900 sm:text-3xl">
-                  Featured Upcoming Events
-                </h2>
-                <p className="mt-1 text-sm text-zinc-600">
-                  Don&apos;t miss upcoming club nights, tech talks, and campus gatherings.
-                </p>
+                  <p className="mt-1 text-sm text-zinc-600">
+                    Don&apos;t miss upcoming club nights, tech talks, and campus gatherings.
+                  </p>
+                </div>
               </div>
               <Link
                 href="/events"
