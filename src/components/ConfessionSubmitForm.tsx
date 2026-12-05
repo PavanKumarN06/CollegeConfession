@@ -6,7 +6,6 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
-  Info,
   Lock,
   LogOut,
   Send,
@@ -344,21 +343,6 @@ export function ConfessionSubmitForm({
           />
         </div>
 
-        {/* Required Exact Anonymity Disclosure */}
-        <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
-          <div className="flex items-start gap-2.5">
-            <Info
-              className="mt-0.5 h-5 w-5 shrink-0 text-amber-800"
-              aria-hidden="true"
-            />
-            <p className="font-semibold leading-relaxed">
-              Your confession is anonymous to the public, but the admin can see
-              who submitted it. If approved, only the confession text may be
-              shared publicly or on social media.
-            </p>
-          </div>
-        </div>
-
         {/* Safety, Privacy, and Retention Reminder */}
         <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 text-xs leading-relaxed text-zinc-700">
           <div className="flex items-start gap-2">
@@ -367,6 +351,12 @@ export function ConfessionSubmitForm({
               aria-hidden="true"
             />
             <div className="space-y-1">
+              <p>
+                <strong>Submitter privacy:</strong> Moderators can view the
+                details you provide. If approved, confession text may be shared
+                publicly or on social media; your name and contact details are
+                not included.
+              </p>
               <p>
                 <strong>Safety &amp; Boundaries:</strong> This site is{" "}
                 <strong>not an emergency service</strong>. Do not submit

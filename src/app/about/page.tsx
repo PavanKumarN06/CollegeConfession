@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   AlertOctagon,
-  CheckCircle2,
   Clock,
   Eye,
   Lock,
@@ -182,26 +181,6 @@ export default async function AboutPage() {
                 &ldquo;Sign in with Google&rdquo; button, we only request your
                 basic Google profile name and email address to prefill those two
                 form fields.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3">
-            <CheckCircle2
-              className="mt-0.5 h-4 w-4 shrink-0 text-indigo-800"
-              aria-hidden="true"
-            />
-            <div>
-              <h3 className="font-bold text-zinc-900">
-                Who can view submitter details &amp; how they are used
-              </h3>
-              <p className="mt-1">
-                <strong>Admins can view submitter details</strong> inside the
-                private, authenticated Admin Dashboard strictly for campus
-                moderation and accountability (preventing harassment, spam, or
-                impersonation). Submitter names, contact details, and Google
-                profiles are <strong>never</strong> shown on the public website
-                and <strong>never</strong> transmitted to social media.
               </p>
             </div>
           </div>
