@@ -127,9 +127,11 @@ export default async function AboutPage() {
               <Clock className="h-4 w-4 shrink-0 text-indigo-800" aria-hidden="true" />
               Transparent Retention ({stats.retentionDays} Days)
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-              No sign-in required. Submissions stay stored for {stats.retentionDays} days,
-              and deletions are logged clearly.
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-zinc-700">
+              Kept for {stats.retentionDays} days
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-zinc-600">
+              Storage: {stats.totalSubmissions}/{stats.maxSubmissions} slots used
             </p>
           </article>
         </div>
