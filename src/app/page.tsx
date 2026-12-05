@@ -6,14 +6,19 @@ import {
   Sparkles,
 } from "lucide-react";
 import { EventCard } from "@/components/EventCard";
-import { listPublicConfessions, listPublicEvents } from "@/lib/repository";
+import {
+  getStorageStats,
+  listPublicConfessions,
+  listPublicEvents,
+} from "@/lib/repository";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [{ confessions }, upcomingEvents] = await Promise.all([
+  const [{ confessions }, upcomingEvents, stats] = await Promise.all([
     listPublicConfessions(4, 0),
     listPublicEvents({ upcomingOnly: true, limit: 3 }),
+    getStorageStats(),
   ]);
 
   return (
@@ -178,6 +183,53 @@ export default async function HomePage() {
             ))}
           </div>
         )}
+      </section>
+
+      {/* Privacy, safety, and retention information */}
+      <section
+        aria-labelledby="home-notices-heading"
+        className="rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-amber-50 p-6 shadow-sm sm:p-8"
+      >
+        <h2
+          id="home-notices-heading"
+          className="font-editorial text-2xl font-bold text-zinc-900 sm:text-3xl"
+        >
+          Privacy, Safety &amp; Retention
+        </h2>
+        <div className="mt-5 grid gap-5 text-sm leading-relaxed text-zinc-700 md:grid-cols-3">
+          <div>
+            <h3 className="font-bold text-zinc-900">Submitter privacy</h3>
+            <p className="mt-1.5">
+              Moderators can view the details you provide. If approved,
+              confession text may be shared publicly or on social media; your
+              name and contact details are not included.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-bold text-zinc-900">Safety &amp; Boundaries</h3>
+            <p className="mt-1.5">
+              This site is <strong>not an emergency service</strong>. Do not
+              submit emergencies, self-harm threats, sensitive personal info,
+              or identifying details about other people.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-bold text-zinc-900">Retention Notice</h3>
+            <p className="mt-1.5">
+              Submissions are retained for <strong>{stats.retentionDays} days</strong>{" "}
+              before becoming eligible for scheduled retention cleanup, and
+              deletions are recorded in an admin audit log (records are never
+              deleted silently).{" "}
+              <Link
+                href="/about#privacy"
+                className="font-semibold text-indigo-800 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-950"
+              >
+                Read full Privacy Notice
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
       </section>
     </div>
   );
