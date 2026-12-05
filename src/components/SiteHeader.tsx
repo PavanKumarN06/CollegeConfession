@@ -6,7 +6,7 @@ import {
   Calendar,
   Menu,
   MessageCircle,
-  MessageSquareQuote,
+  MessageSquare,
   ShieldCheck,
   Sparkles,
   X,
@@ -38,11 +38,14 @@ export function SiteHeader() {
               strokeWidth={1.8}
               aria-hidden="true"
             />
-            <MessageSquareQuote
+            <MessageSquare
               className="absolute bottom-1.5 right-1.5 h-6 w-6 fill-white text-rose-600 drop-shadow-sm"
               strokeWidth={2}
               aria-hidden="true"
             />
+            <span className="absolute bottom-[10px] right-[7px] text-[7px] font-black leading-none tracking-[-0.08em] text-rose-600" aria-hidden="true">
+              P.P.
+            </span>
             <Sparkles
               className="absolute -right-1 -top-1 h-4 w-4 fill-rose-200 text-rose-500 drop-shadow-sm"
               aria-hidden="true"
