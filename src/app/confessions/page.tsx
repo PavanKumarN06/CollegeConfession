@@ -20,7 +20,7 @@ function resolveGoogleNotice(params: {
   google_error?: string;
 }): string | null {
   if (params.google_signed_in === "1") {
-    return "Signed in with Google! Your name has been prefilled. Add your phone number to finish the private submission form.";
+    return "Signed in with Google! Your name and email have been prefilled. You can use the email or enter a phone number instead.";
   }
   switch (params.google_error) {
     case "not_configured":

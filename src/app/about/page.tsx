@@ -155,8 +155,9 @@ export default async function AboutPage() {
               Submit With Private Accountability
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-zinc-600">
-              You enter your name, phone number, and confession text. Signing
-              in with Google is optional and prefills your name.
+              You enter your name, email or phone number, and confession text.
+              Signing in with Google is optional and prefills your name and
+              email.
             </p>
           </li>
 
@@ -228,10 +229,10 @@ export default async function AboutPage() {
               <p className="mt-1">
                 When you submit a confession, we collect your{" "}
                 <strong>name</strong>,{" "}
-                <strong>phone number</strong>, and <strong>confession text</strong>.
-                If you use the optional &ldquo;Sign in with Google&rdquo; button,
-                Google sign-in prefills your name; you still enter your phone
-                number in the form.
+                <strong>email address or phone number</strong>, and{" "}
+                <strong>confession text</strong>. If you use the optional
+                &ldquo;Sign in with Google&rdquo; button, your name and email
+                are prefilled; you can replace the email with a phone number.
               </p>
             </div>
           </div>

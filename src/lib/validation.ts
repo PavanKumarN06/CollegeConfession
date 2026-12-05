@@ -69,16 +69,19 @@ export function validateSubmissionInput(
     };
   }
 
+  const isEmail =
+    submitterContact.length <= 160 &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submitterContact);
   const phoneDigits = submitterContact.replace(/\D/g, "");
-  if (
-    submitterContact.length > 25 ||
-    !/^[0-9+().\s-]+$/.test(submitterContact) ||
-    phoneDigits.length < 7 ||
-    phoneDigits.length > 15
-  ) {
+  const isPhone =
+    submitterContact.length <= 25 &&
+    /^[0-9+().\s-]+$/.test(submitterContact) &&
+    phoneDigits.length >= 7 &&
+    phoneDigits.length <= 15;
+  if (!isEmail && !isPhone) {
     return {
       ok: false,
-      error: "Please enter a valid phone number (7 to 15 digits).",
+      error: "Please enter a valid email address or phone number.",
     };
   }
 

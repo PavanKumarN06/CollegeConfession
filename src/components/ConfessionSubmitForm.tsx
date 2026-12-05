@@ -41,7 +41,7 @@ export function ConfessionSubmitForm({
     initialGoogleUser?.name ?? ""
   );
   const [submitterContact, setSubmitterContact] = useState(
-    ""
+    initialGoogleUser?.email ?? ""
   );
   const [confessionText, setConfessionText] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
@@ -156,9 +156,9 @@ export function ConfessionSubmitForm({
             </p>
             <p className="mt-0.5 text-xs leading-relaxed text-zinc-600">
               Signing in is <strong>not required</strong>. Sign in with your
-              Google email to prefill your name; you will still enter a phone
-              number for private admin contact. Your Google profile is never
-              displayed publicly or sent to social media.
+              Google sign-in prefills your name and email. You can also enter a
+              different email address or a phone number. Your Google profile is
+              never displayed publicly or sent to social media.
             </p>
           </div>
 
@@ -278,22 +278,20 @@ export function ConfessionSubmitForm({
               htmlFor="submitterContact"
               className="block text-sm font-semibold text-zinc-900"
             >
-              Phone Number{" "}
+              Email or Phone Number{" "}
               <span className="text-rose-700">*</span>
             </label>
             <input
               id="submitterContact"
               name="submitterContact"
-              type="tel"
+              type="text"
               required
-              autoComplete="tel"
-              pattern="[0-9+().\s-]{7,25}"
-              title="Enter a phone number with 7 to 15 digits."
+              autoComplete="email"
               disabled={isFull || submitting}
               value={submitterContact}
               onChange={(e) => setSubmitterContact(e.target.value)}
-              placeholder="e.g., +1 555 123 4567"
-              maxLength={25}
+              placeholder="e.g., alex@example.com or +1 555 123 4567"
+              maxLength={160}
               className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 disabled:bg-stone-100"
             />
             <p className="mt-1 text-xs text-zinc-500">
