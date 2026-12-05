@@ -44,7 +44,7 @@ export function SiteHeader() {
               aria-hidden="true"
             />
             <span className="absolute bottom-[10px] right-[6px] rounded-sm bg-violet-100 px-0.5 py-0.5 text-[8px] font-black leading-none tracking-[-0.08em] text-violet-900 shadow-sm" aria-hidden="true">
-              P.P.
+              PP
             </span>
             <Sparkles
               className="absolute -right-1 -top-1 h-4 w-4 fill-rose-200 text-rose-500 drop-shadow-sm"
