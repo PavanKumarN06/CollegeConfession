@@ -148,25 +148,41 @@ export default async function HomePage() {
         aria-labelledby="recent-confessions-heading"
         className="space-y-5"
       >
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2
-              id="recent-confessions-heading"
-              className="font-editorial text-2xl font-bold text-zinc-900 sm:text-3xl"
+        <div className="relative isolate overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-indigo-50 p-5 shadow-sm sm:p-7">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -top-14 h-44 w-44 rounded-full bg-orange-200/40 blur-3xl"
+          />
+          <div className="relative flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-wide text-orange-900 shadow-sm">
+                <MessageSquarePlus
+                  className="h-3.5 w-3.5"
+                  aria-hidden="true"
+                />
+                Campus voices
+              </span>
+              <h2
+                id="recent-confessions-heading"
+                className="font-editorial mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl"
+              >
+                Recent Campus Confessions
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-700 sm:text-base">
+                Approved confessions shared publicly without submitter details.
+              </p>
+            </div>
+            <Link
+              href="/confessions"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-800 px-5 py-3 text-sm font-semibold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-indigo-900 hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-300 sm:w-auto"
             >
-              Recent Campus Confessions
-            </h2>
-            <p className="mt-1 text-sm text-zinc-600">
-              Approved confessions shared publicly without submitter details.
-            </p>
+              Read all &amp; submit yours
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
           </div>
-          <Link
-            href="/confessions"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-800 hover:text-indigo-950"
-          >
-            Read all &amp; submit yours
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
         </div>
 
         {confessions.length === 0 ? (
@@ -186,7 +202,7 @@ export default async function HomePage() {
             {confessions.map((c) => (
               <article
                 key={c.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E6DFD3] bg-white p-6 shadow-xs"
+                className="flex flex-col justify-between rounded-2xl border border-[#E6DFD3] border-l-4 border-l-orange-400 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
               >
                 <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-900 sm:text-base">
                   &ldquo;{c.confessionText}&rdquo;
