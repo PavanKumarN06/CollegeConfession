@@ -43,7 +43,7 @@ export function SiteHeader() {
               strokeWidth={2}
               aria-hidden="true"
             />
-            <span className="absolute bottom-[10px] right-[7px] text-[7px] font-black leading-none tracking-[-0.08em] text-rose-600" aria-hidden="true">
+            <span className="absolute bottom-[10px] right-[6px] rounded-sm bg-violet-100 px-0.5 py-0.5 text-[8px] font-black leading-none tracking-[-0.08em] text-violet-900 shadow-sm" aria-hidden="true">
               P.P.
             </span>
             <Sparkles
