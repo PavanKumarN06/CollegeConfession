@@ -4,7 +4,9 @@ import {
   AlertOctagon,
   Clock,
   Eye,
+  EyeOff,
   Lock,
+  ShieldCheck,
   ShieldAlert,
 } from "lucide-react";
 import { getStorageStats } from "@/lib/repository";
@@ -80,6 +82,53 @@ export default async function AboutPage() {
           directory so students can connect while keeping the community safe,
           respectful, and free of harassment.
         </p>
+      </section>
+
+      {/* Privacy and moderation highlights */}
+      <section
+        aria-labelledby="trust-heading"
+        className="rounded-2xl border border-[#E6DFD3] bg-white p-6 shadow-xs sm:p-8"
+      >
+        <h2
+          id="trust-heading"
+          className="font-editorial text-2xl font-bold text-zinc-900"
+        >
+          What to Expect
+        </h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          <article className="rounded-xl border border-[#E6DFD3] bg-[#FAF7F2] p-4">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-zinc-900">
+              <EyeOff className="h-4 w-4 shrink-0 text-indigo-800" aria-hidden="true" />
+              Anonymous to the Public
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+              Your name and contact details are kept private for admin review
+              only and never appear in the public feed or social posts.
+            </p>
+          </article>
+
+          <article className="rounded-xl border border-[#E6DFD3] bg-[#FAF7F2] p-4">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-zinc-900">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-indigo-800" aria-hidden="true" />
+              Reviewed Before Publishing
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+              Every confession goes through human admin moderation to remove
+              identifying names, spam, or harmful content.
+            </p>
+          </article>
+
+          <article className="rounded-xl border border-[#E6DFD3] bg-[#FAF7F2] p-4">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-zinc-900">
+              <Clock className="h-4 w-4 shrink-0 text-indigo-800" aria-hidden="true" />
+              Transparent Retention ({stats.retentionDays} Days)
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+              No sign-in required. Submissions stay stored for {stats.retentionDays} days,
+              and deletions are logged clearly.
+            </p>
+          </article>
+        </div>
       </section>
 
       {/* How Confession Review Works */}

@@ -2,25 +2,18 @@ import Link from "next/link";
 import {
   ArrowRight,
   Calendar,
-  EyeOff,
   MessageSquarePlus,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { EventCard } from "@/components/EventCard";
-import {
-  getStorageStats,
-  listPublicConfessions,
-  listPublicEvents,
-} from "@/lib/repository";
+import { listPublicConfessions, listPublicEvents } from "@/lib/repository";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [{ confessions }, upcomingEvents, stats] = await Promise.all([
+  const [{ confessions }, upcomingEvents] = await Promise.all([
     listPublicConfessions(4, 0),
     listPublicEvents({ upcomingOnly: true, limit: 3 }),
-    getStorageStats(),
   ]);
 
   return (
@@ -61,44 +54,6 @@ export default async function HomePage() {
           </div>
         </div>
 
-        {/* Key Trust Pillars */}
-        <div className="mt-10 grid gap-4 border-t border-[#E6DFD3] pt-8 sm:grid-cols-3">
-          <div className="rounded-2xl bg-[#FAF7F2] p-4 border border-[#E6DFD3]">
-            <div className="flex items-center gap-2 text-sm font-bold text-zinc-900">
-              <EyeOff className="h-4 w-4 text-indigo-800" aria-hidden="true" />
-              Anonymous to the Public
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
-              Your name and contact details are kept private for admin review
-              only and never appear in the public feed or social posts.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-[#FAF7F2] p-4 border border-[#E6DFD3]">
-            <div className="flex items-center gap-2 text-sm font-bold text-zinc-900">
-              <ShieldCheck
-                className="h-4 w-4 text-indigo-800"
-                aria-hidden="true"
-              />
-              Reviewed Before Publishing
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
-              Every confession goes through human admin moderation to remove
-              identifying names, spam, or harmful content.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-[#FAF7F2] p-4 border border-[#E6DFD3]">
-            <div className="flex items-center gap-2 text-sm font-bold text-zinc-900">
-              <Calendar className="h-4 w-4 text-indigo-800" aria-hidden="true" />
-              Transparent Retention ({stats.retentionDays} Days)
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
-              No sign-in required. Submissions stay stored for{" "}
-              {stats.retentionDays} days, and deletions are logged clearly.
-            </p>
-          </div>
-        </div>
       </section>
 
       {/* Featured Upcoming Events */}
