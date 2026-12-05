@@ -278,7 +278,7 @@ export function ConfessionSubmitForm({
               htmlFor="submitterContact"
               className="block text-sm font-semibold text-zinc-900"
             >
-              College Email or Contact Detail{" "}
+              Email or Contact Detail{" "}
               <span className="text-rose-700">*</span>
             </label>
             <input
@@ -289,7 +289,7 @@ export function ConfessionSubmitForm({
               disabled={isFull || submitting}
               value={submitterContact}
               onChange={(e) => setSubmitterContact(e.target.value)}
-              placeholder="e.g., alex.rivera@college.edu"
+              placeholder="e.g., alex@example.com or phone number"
               maxLength={160}
               className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 disabled:bg-stone-100"
             />

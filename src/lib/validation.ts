@@ -73,7 +73,7 @@ export function validateSubmissionInput(
     return {
       ok: false,
       error:
-        "Please enter a valid college email or contact detail (4 to 160 characters).",
+        "Please enter a valid email or contact detail (4 to 160 characters).",
     };
   }
 
