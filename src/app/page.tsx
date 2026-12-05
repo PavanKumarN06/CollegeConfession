@@ -112,7 +112,10 @@ export default async function HomePage() {
                 >
                   Featured Upcoming Events
                 </h2>
-                <span className="rounded-full border border-violet-100 bg-violet-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-violet-700">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-gradient-to-r from-white to-rose-100 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-rose-800 shadow-sm">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-rose-600 shadow-xs">
+                    <Calendar className="h-3 w-3" aria-hidden="true" />
+                  </span>
                   Campus calendar
                 </span>
               </div>
@@ -145,8 +148,10 @@ export default async function HomePage() {
           <>
             <div className="relative mb-5 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-violet-100 bg-violet-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-violet-800">
-                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-gradient-to-r from-white to-rose-100 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-rose-800 shadow-sm">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-rose-600 shadow-xs">
+                    <Calendar className="h-3 w-3" aria-hidden="true" />
+                  </span>
                   Campus calendar
                 </span>
                 <h2 id="featured-events-heading" className="font-editorial text-2xl font-bold text-zinc-900 sm:text-3xl">
